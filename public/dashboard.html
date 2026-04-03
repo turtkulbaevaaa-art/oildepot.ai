@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель - OilDepot AI</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+</head>
+<body class="center-layout">
+
+    <div class="dashboard-wrapper">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; width: 100%;">
+            <h1 class="brand" style="margin-bottom:0;">OILDEPOT AI</h1>
+            <div>
+                <span id="userDisplay" style="color: #00f2fe; margin-right: 15px; font-weight: bold;">Оператор</span>
+                <button class="btn-primary" style="width: auto; padding: 10px 20px;" onclick="logout()">Шығу</button>
+            </div>
+        </header>
+
+        <div class="grid-layout">
+            
+            <div class="panel">
+                <h3>📢 КӘСІПОРЫН ЖАҢАЛЫҚТАРЫ</h3>
+                <div class="news-card">
+                    <h5>Түнгі ауысымға ескерту!</h5>
+                    <p style="font-size: 0.85rem; color: #9ca3af;">Бүгін №2 секторда жоспарлы жөндеу жұмыстары жүреді.</p>
+                </div>
+
+                <hr style="border-color: var(--border-line); margin: 25px 0;">
+
+                <h3>⚠️ ЖАҢА АҚАУ ТІРКЕУ (AI ҚОСЫЛҒАН)</h3>
+                <form id="reportForm" enctype="multipart/form-data">
+                    
+                    <div class="input-group">
+                        <label>1. Суретті жүктеу (AI Анықтау үшін)</label>
+                        <input type="file" id="imageInput" name="photo" accept="image/*" onchange="previewImage(this)">
+                        <div id="imagePreviewContainer" style="display:none; margin-top:10px;">
+                            <img id="imgPreview" style="max-width:100%; border-radius:12px; border:1px solid var(--primary-neon);">
+                            <button type="button" class="btn-primary" style="margin-top:10px; background: #8b5cf6;" onclick="runAIDetection()">🤖 AI Анықтауды іске қосу</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>2. Тақырыбы (AI толтыра алады)</label>
+                        <input type="text" id="reportTitle" name="title" required placeholder="Мысалы: Қысым датчигі істен шықты">
+                    </div>
+
+                    <div class="input-group">
+                        <label>3. Қауіптілік деңгейі</label>
+                        <select id="reportPriority" name="priority" style="width: 100%; padding: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-line); border-radius: 12px; color: white;">
+                            <option value="low" style="color: #000;">🔵 Төмен (Жоспарлы)</option>
+                            <option value="medium" style="color: #000;">🟡 Орташа (Назар аудару керек)</option>
+                            <option value="high" style="color: #000;">🔴 Жоғары (Төтенше жағдай!)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>4. Аудио сипаттама</label>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button type="button" id="recordBtn" onclick="toggleRecording()" style="width: auto; padding: 12px 20px; background: #ef4444; color: white; border-radius: 12px; font-weight: bold; cursor: pointer; border: none;">🎤 Жазуды бастау</button>
+                            <span id="recordStatus" style="color: #9ca3af; font-size: 0.9rem;">Дайын...</span>
+                        </div>
+                        <audio id="audioPlayback" controls style="display: none; margin-top: 15px; width: 100%;"></audio>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 20px;">Жүйеге жіберу</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3 style="color: #00f2fe;">🤖 AI-ДАН СҰРАУ (CLOUD БОТ)</h3>
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 15px; border-radius: 12px; border: 1px solid rgba(0, 242, 254, 0.2); margin-bottom: 25px;">
+                    <div class="input-group" style="margin-bottom: 10px;">
+                        <label>Осындай кезде не істеу керек? (Сұрақ қойыңыз)</label>
+                        <input type="text" id="aiBotInput" placeholder="Мысалы: Резервуардан түтін шықса не істеймін?">
+                    </div>
+                    <button class="btn-primary" style="background: linear-gradient(90deg, #10b981, #059669); box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);" onclick="askCloudAI()">🤖 AI-дан жауап алу</button>
+
+                    <div id="aiBotReply" style="display: none; margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 10px; font-size: 0.9rem; color: #cbd5e1; border-left: 4px solid #00f2fe;">
+                        </div>
+                </div>
+
+                <hr style="border-color: var(--border-line); margin: 25px 0;">
+
+                <h3>📋 ЖАЛПЫ АҚАУЛАР ЖУРНАЛЫ</h3>
+                <div id="reportsList">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

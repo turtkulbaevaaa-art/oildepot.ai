@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OilDepot AI - Рұқсат алу</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+</head>
+<body class="center-layout">
+
+    <div class="auth-container">
+        <h1 class="brand">🛢 OILDEPOT AI</h1>
+        
+        <div id="auth-box">
+            <h3 id="auth-title">ЖҮЙЕГЕ КІРУ</h3>
+            
+            <div class="input-group">
+                <label>Қызметтік нөмір немесе Email</label>
+                <input type="text" id="username" placeholder="Мысалы: worker_77">
+            </div>
+
+            <div class="input-group">
+                <label>Құпия сөз</label>
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+
+            <button class="btn-primary" id="authBtn" onclick="handleAuth()">Кіру</button>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                <button class="btn-secondary" onclick="openQrScanner()">📷 QR SCAN</button>
+                <button class="btn-secondary" onclick="openHelpModal()">ℹ️ КӨМЕК</button>
+            </div>
+
+            <div class="toggle-link" onclick="toggleAuth()">
+                Аккаунт жоқ па? <span id="toggleText">Тіркелу</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px;">
+            <h3 style="color: #00f2fe; font-family: 'Orbitron', sans-serif;">📷 QR КОДТЫ СКАНЕРЛЕУ</h3>
+            <p style="color: #9ca3af; font-size: 0.85rem;">Бейджиктегі QR кодты камераға көрсетіңіз</p>
+            
+            <div style="position: relative; width: 100%; height: 250px; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid var(--primary-neon);">
+                <video id="video" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 150px; height: 150px; border: 2px dashed #00f2fe; border-radius: 10px;"></div>
+            </div>
+
+            <button class="btn-primary" style="margin-top: 20px; background: #ef4444;" onclick="closeQrScanner()">Жабу</button>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="color: #00f2fe; font-family: 'Orbitron', sans-serif;">📖 ЖҮЙЕНІ ҚОЛДАНУ БОЙЫНША КӨМЕК</h2>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div style="text-align: left; line-height: 1.6; color: #cbd5e1; font-size: 0.95rem;">
+                <p><strong>1. Жүйеге кіру:</strong> Қызметтік нөміріңізді және құпия сөзіңізді енгізіп, "Кіру" батырмасын басыңыз.</p>
+                <p><strong>2. QR SCAN:</strong> Егер сізде QR-кодты бейдж болса, камераға көрсетіп лезде кіре аласыз.</p>
+                <p><strong>3. AI Чат-бот:</strong> Кез келген сұрақтар бойынша оң жақ астындағы көгілдір чаттан көмек сұрай аласыз.</p>
+            </div>
+            <button class="btn-primary" style="margin-top: 20px;" onclick="closeHelpModal()">Түсінікті</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
